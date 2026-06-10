@@ -1,0 +1,21 @@
+version = 1
+
+# Path-coverage corpus mixes Py2 and Py3 sub-directories. The Py2 subdir
+# (py2-rebuilder/, py2-edge-syntax/) needs `runtime_version: "2.x.x"` to
+# route through marvin_py/rebuilder.py. Other subdirs use the default
+# Py3 path. We exclude py2-* from this top-level Py3 analysis; run a
+# second analysis with the Py2 runtime config to cover those.
+
+exclude_patterns = [
+  "py2-rebuilder/**",
+  "py2-edge-syntax/**",
+]
+
+[[analyzers]]
+name = "python"
+enabled = true
+
+  [analyzers.meta]
+  runtime_version = "3.x.x"
+  max_line_length = 100
+  type_checker = "mypy"

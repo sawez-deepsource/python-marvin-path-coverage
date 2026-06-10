@@ -1,0 +1,18 @@
+version = 1
+
+# Sibling config used to analyze the Py2 sub-trees ONLY. Run the harness
+# with `--deepsource-toml=.deepsource.py2.toml` (or copy this over the
+# main .deepsource.toml) for the Py2 pass.
+
+exclude_patterns = [
+  "encoding/**",
+  "tool-overlap/**",
+]
+
+[[analyzers]]
+name = "python"
+enabled = true
+
+  [analyzers.meta]
+  runtime_version = "2.x.x"
+  max_line_length = 100
